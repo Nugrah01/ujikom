@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Profil Admin - Galeri Sekolah</title>
+
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <link rel="stylesheet" href="dashboard.css">
+  <link href="assets/img/logo.jpg" rel="icon">
+  <link href="assets/img/logo.jpg" rel="apple-touch-icon">
+
+  <style>
+    .profile-section {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 2rem;
+      margin-top: 2rem;
+      text-align: center;
+    }
+
+    .profile-card {
+      background: #fff;
+      padding: 2rem 3rem;
+      border-radius: 16px;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+      width: 100%;
+      max-width: 450px;
+      transition: 0.3s ease;
+    }
+
+    .profile-card:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 6px 18px rgba(0,0,0,0.15);
+    }
+
+    .school-logo {
+      width: 100px;
+      height: 100px;
+      object-fit: cover;
+      border-radius: 50%;
+      border: 4px solid #ffb703;
+      background: #fff;
+      margin-bottom: 1rem;
+    }
+
+    .profile-card h2 {
+      font-size: 1.6rem;
+      color: #333;
+      margin-bottom: 1rem;
+    }
+
+    .profile-card p {
+      font-size: 1rem;
+      color: #555;
+      margin: 0.4rem 0;
+    }
+
+    .profile-card strong {
+      color: #000;
+    }
+
+    .profile-actions {
+      display: flex;
+      justify-content: center;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+
+    .btn-edit, .btn-logout {
+      background: #ffb703;
+      color: #000;
+      border: none;
+      padding: 0.7rem 1.5rem;
+      border-radius: 10px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    .btn-edit:hover {
+      background: #fca311;
+      transform: translateY(-2px);
+    }
+
+    .btn-logout {
+      background: #d62828;
+      color: #fff;
+    }
+
+    .btn-logout:hover {
+      background: #b71c1c;
+      transform: translateY(-2px);
+    }
+  </style>
+
+</head>
+<body>
+
+  <div class="dashboard">
+    <button class="menu-toggle"><i class="fa-solid fa-bars"></i></button>
+
+    <!-- Sidebar -->
+    <aside class="sidebar">
+      <div class="sidebar-header">
+        <h2><i class="fa-solid fa-camera-retro"></i> GaleriKu</h2>
+      </div>
+
+      <ul class="nav-links">
+        <li><a href="index2.html"><i class="fa-solid fa-gauge"></i> Dashboard</a></li>
+        <li><a href="admin-kategori.html"><i class="fa-solid fa-folder-open"></i> Kategori</a></li>
+        <li><a href="admin-galeri.html"><i class="fa-solid fa-images"></i> Galeri</a></li>
+        <li><a href="#" class="active"><i class="fa-solid fa-user"></i> Profil</a></li>
+        <li><a href="index.html" id="logoutBtn"><i class="fa-solid fa-right-from-bracket"></i> Logout</a></li>
+      </ul>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="content">
+      <header class="content-header">
+        <h1>Profil Admin</h1>
+        <p>Informasi akun dan identitas pengelola galeri sekolah.</p>
+      </header>
+
+      <section class="profile-section">
+        <div class="profile-card">
+          <img id="adminPhoto" class="school-logo" src="assets/img/default-user.png" alt="Foto Admin">
+
+          <h2 id="adminName">Memuat...</h2>
+
+          <p><strong>Sekolah:</strong> SMKN 4 Bogor</p>
+          <p><strong>Email:</strong> <span id="adminEmail">Memuat...</span></p>
+          <p><strong>Peran:</strong> Administrator</p>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script src="profil.js"></script>
+</body>
+</html>

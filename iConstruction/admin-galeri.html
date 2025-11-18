@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Manajemen Galeri - Admin GaleriKu</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+  <link rel="stylesheet" href="dashboard.css" />
+  <link href="assets/img/logo.jpg" rel="icon" />
+</head>
+<body>
+  <div class="dashboard">
+    <button class="menu-toggle"><i class="fa-solid fa-bars"></i></button>
+
+    <!-- Sidebar -->
+    <aside class="sidebar">
+      <div class="sidebar-header">
+        <h2><i class="fa-solid fa-camera-retro"></i> GaleriKu</h2>
+      </div>
+      <ul class="nav-links">
+        <li><a href="index2.html"><i class="fa-solid fa-gauge"></i> Dashboard</a></li>
+        <li><a href="admin-kategori.html"><i class="fa-solid fa-folder-open"></i> Kategori</a></li>
+        <li><a href="#" class="active"><i class="fa-solid fa-images"></i> Galeri</a></li>
+        <li><a href="admin-profil.html"><i class="fa-solid fa-user"></i> Profil</a></li>
+        <li><a href="index.html" id="logoutBtn"><i class="fa-solid fa-right-from-bracket"></i> Logout</a></li>
+      </ul>
+    </aside>
+
+    <!-- Konten utama -->
+    <main class="content">
+      <header class="content-header">
+        <h1>Manajemen Galeri</h1>
+        <p>Tambah, lihat, dan ubah data galeri sekolah Anda.</p>
+      </header>
+
+      <!-- Form Tambah Galeri -->
+      <section class="form-section">
+        <form id="formGaleri" enctype="multipart/form-data">
+          <div class="form-grid">
+            <input type="text" id="judul" name="judul" placeholder="Judul galeri..." required>
+            <select id="kategori_id" name="kategori_id" required>
+              <option value="">Pilih kategori</option>
+            </select>
+            <textarea id="deskripsi" name="deskripsi" rows="3" placeholder="Deskripsi..."></textarea>
+            <input type="file" id="gambar" name="gambar" accept="image/*" required>
+          </div>
+          <button type="submit" class="btn-save"><i class="fa-solid fa-plus"></i> Tambah Galeri</button>
+        </form>
+      </section>
+
+      <!-- Daftar Galeri -->
+      <section class="table-section">
+        <h2>Daftar Galeri</h2>
+        <table>
+          <thead>
+            <tr>
+              <th>ID</th>
+              <th>Gambar</th>
+              <th>Judul</th>
+              <th>Kategori</th>
+              <th>Deskripsi</th>
+              <th>Aksi</th>
+            </tr>
+          </thead>
+          <tbody id="galeriTable">
+            <tr><td colspan="6">Memuat data...</td></tr>
+          </tbody>
+        </table>
+      </section>
+    </main>
+  </div>
+
+  <!-- ✅ Modal Edit Galeri -->
+  <div id="editModal" class="modal">
+    <div class="modal-content">
+      <span class="close">&times;</span>
+      <h2><i class="fa-solid fa-pen-to-square"></i> Edit Galeri</h2>
+      <form id="formEditGaleri" enctype="multipart/form-data">
+        <input type="hidden" id="edit_id">
+        <div class="form-grid">
+          <input type="text" id="edit_judul" placeholder="Judul galeri..." required>
+          <select id="edit_kategori_id" required></select>
+          <textarea id="edit_deskripsi" rows="3" placeholder="Deskripsi..."></textarea>
+          <input type="file" id="edit_gambar" accept="image/*">
+          <small>*Kosongkan jika tidak ingin mengganti gambar</small>
+        </div>
+        <button type="submit" class="btn-update"><i class="fa-solid fa-floppy-disk"></i> Simpan Perubahan</button>
+      </form>
+    </div>
+  </div>
+
+  <script src="galeri.js"></script>
+</body>
+</html>

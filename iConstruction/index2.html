@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dashboard Admin - Galeri Sekolah</title>
+  <link href="assets/img/logo.jpg" rel="icon">
+  <link href="assets/img/logo.jpg" rel="apple-touch-icon">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<script>
+  window.jsPDF = window.jspdf.jsPDF;
+</script>
+
+  <link rel="stylesheet" href="dashboard.css">
+</head>
+<body>
+  <div class="dashboard">
+    <button class="menu-toggle"><i class="fa-solid fa-bars"></i></button>
+
+    <!-- Sidebar -->
+    <aside class="sidebar">
+      <div class="sidebar-header">
+        <h2><i class="fa-solid fa-camera-retro"></i> GaleriKu</h2>
+      </div>
+      <ul class="nav-links">
+        <li><a href="#" class="active"><i class="fa-solid fa-gauge"></i> Dashboard</a></li>
+        <li><a href="admin-kategori.html"><i class="fa-solid fa-folder-open"></i> Kategori</a></li>
+        <li><a href="admin-galeri.html"><i class="fa-solid fa-images"></i> Galeri</a></li>
+        <li><a href="admin-profil.html"><i class="fa-solid fa-user"></i> Profil</a></li>
+        <li><a href="#" id="logoutBtn"><i class="fa-solid fa-right-from-bracket"></i> Logout</a></li>
+      </ul>
+    </aside>
+
+    <!-- Konten utama -->
+    <main class="content">
+      <header class="content-header">
+        <h1>Selamat Datang, <span id="adminName"></span> 👋</h1>
+        <p>Berikut ringkasan data galeri sekolah Anda.</p>
+      </header>
+
+      <!-- Statistik -->
+      <section class="stats">
+        <div class="card">
+          <div class="icon"><i class="fa-solid fa-folder-open"></i></div>
+          <div class="details">
+            <h3>Total Kategori</h3>
+            <p id="kategoriCount">0</p>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="icon"><i class="fa-solid fa-image"></i></div>
+          <div class="details">
+            <h3>Total Galeri</h3>
+            <p id="galeriCount">0</p>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="icon"><i class="fa-solid fa-user-shield"></i></div>
+          <div class="details">
+            <h3>Admin Aktif</h3>
+            <p>1</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Tombol Download Laporan -->
+      <section class="download-section">
+        <button id="downloadReportBtn" class="btn-download">
+          <i class="fa-solid fa-file-arrow-down"></i> Download Laporan (PDF)
+        </button>
+      </section>
+
+      <!-- Diagram Line -->
+      <section class="chart-section">
+        <h2>Statistik Galeri per Kategori</h2>
+        <canvas id="galeriChart"></canvas>
+      </section>
+
+      <!-- Semua Galeri -->
+      <section class="gallery-section">
+        <h2>Semua Galeri</h2>
+        <div class="gallery-grid" id="galleryGrid">
+          <p>Memuat galeri...</p>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script src="dashboard.js"></script>
+</body>
+</html>

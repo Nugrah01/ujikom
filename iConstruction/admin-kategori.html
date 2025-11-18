@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Manajemen Kategori - Admin Galeri</title>
+    <link rel="stylesheet" href="dashboard.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <link href="assets/img/logo.jpg" rel="icon">
+  <link href="assets/img/logo.jpg" rel="apple-touch-icon">
+</head>
+<body>
+    <div class="dashboard">
+        <button class="menu-toggle"><i class="fa-solid fa-bars"></i></button>
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <h2><i class="fa-solid fa-camera-retro"></i> GaleriKu</h2>
+            </div>
+            <ul class="nav-links">
+                <li><a href="index2.html"><i class="fa-solid fa-gauge"></i> Dashboard</a></li>
+                <li><a href="#" class="active"><i class="fa-solid fa-folder-open"></i> Kategori</a></li>
+                <li><a href="admin-galeri.html"><i class="fa-solid fa-images"></i> Galeri</a></li>
+                <li><a href="admin-profil.html"><i class="fa-solid fa-user"></i> Profil</a></li>
+                <li><a href="index.html" id="logoutBtn"><i class="fa-solid fa-right-from-bracket"></i> Logout</a></li>
+            </ul>
+        </aside>
+
+        <!-- Konten -->
+        <main class="content">
+            <header class="content-header">
+                <h1>Manajemen Kategori</h1>
+                <p>Tambah, atau hapus kategori galeri sekolah.</p>
+            </header>
+
+            <!-- Form Tambah -->
+            <section class="form-section">
+                <form id="formKategori">
+                    <input type="hidden" id="kategoriId">
+                    <input type="text" id="namaKategori" placeholder="Nama kategori..." required>
+                    <button type="submit" class="btn-save"><i class="fa-solid fa-save"></i> Simpan</button>
+                    <button type="button" class="btn-cancel" id="btnCancel" style="display:none;">Batal</button>
+                </form>
+            </section>
+
+            <!-- Tabel Kategori -->
+            <section class="table-section">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Nama Kategori</th>
+                            <th>Tanggal Dibuat</th>
+                            <th>Aksi</th>
+                        </tr>
+                    </thead>
+                    <tbody id="kategoriTable">
+                        <tr><td colspan="4">Memuat data...</td></tr>
+                    </tbody>
+                </table>
+            </section>
+        </main>
+    </div>
+
+    <script src="assets/js/kategori.js"></script>
+</body>
+</html>

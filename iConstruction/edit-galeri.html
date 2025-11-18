@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Edit Galeri</title>
+
+  <link rel="stylesheet" href="edit-galeri.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+
+<body>
+
+  <div class="container">
+
+    <div class="card">
+      <h2><i class="fa-solid fa-pen-to-square"></i> Edit Galeri</h2>
+      <p class="subtitle">Perbarui informasi galeri dan simpan perubahan.</p>
+
+      <form id="formEdit" enctype="multipart/form-data">
+
+        <label>Judul Foto</label>
+        <input type="text" id="judul" required placeholder="Masukkan judul...">
+
+        <label>Kategori</label>
+        <select id="kategori_id" required></select>
+
+        <label>Deskripsi</label>
+        <textarea id="deskripsi" rows="3" placeholder="Masukkan deskripsi..."></textarea>
+
+        <label>Gambar Saat Ini</label>
+        <img id="preview" class="image-preview" src="">
+
+        <label>Ganti Gambar (opsional)</label>
+        <input type="file" id="gambar" accept="image/*">
+
+        <button type="submit" class="btn-save">
+          <i class="fa-solid fa-save"></i> Simpan Perubahan
+        </button>
+
+        <button type="button" onclick="window.location.href='admin-galeri.html'" class="btn-back">
+          <i class="fa-solid fa-arrow-left"></i> Kembali
+        </button>
+
+      </form>
+    </div>
+
+  </div>
+
+  <script src="edit-galeri.js"></script>
+
+</body>
+</html>
